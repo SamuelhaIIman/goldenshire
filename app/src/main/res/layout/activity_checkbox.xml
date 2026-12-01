@@ -22,7 +22,16 @@
         android:layout_height="wrap_content"
         android:layout_weight="1" >
     </LinearLayout>
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_gravity="center"
+        android:textSize="20dp"
+        android:textStyle="bold"
+        android:layout_height="wrap_content"
+        android:textColor="?attr/colorPrimary"/>
     <Button
+        android:id="@+id/buttonReset"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="New Item"
