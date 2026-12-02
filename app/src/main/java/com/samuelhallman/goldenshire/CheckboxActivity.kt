@@ -9,21 +9,63 @@ import androidx.appcompat.app.AppCompatActivity
 
 
 class CheckboxActivity : AppCompatActivity() {
+    private lateinit var textView: TextView
+    private lateinit var button: Button
+    private var countDownTimer: CountDownTimer? = null
+    private var timeLeftInMillis: Long = 10000
+    private var isTimerRunning = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_checkbox)
 
-        val textView = findViewById<TextView>(R.id.textView)
-        val buttonReset = findViewById<Button>(R.id.buttonReset).setOnClickListener {
-            object : CountDownTimer(10000, 1000) {
-                override fun onTick(millisUntilFinished: Long) {
-                    textView.text = "seconds remaining: " + millisUntilFinished / 1000
-                }
+        textView = findViewById<TextView>(R.id.textView)
+        button = findViewById<Button>(R.id.buttonReset)
 
-                override fun onFinish()  {
-                    textView.text = "Done!"
-                }
-            }.start()
+        updateCountDownText()
+        button.text = "Start"
+
+        button.setOnClickListener {
+            if (isTimerRunning) {
+                stopTimer()
+            } else {
+                startTimer()
+            }
         }
+    }
+
+    private fun startTimer() {
+        countDownTimer = object : CountDownTimer(timeLeftInMillis, 1000) {
+            override fun onTick(millisUntilFinished: Long) {
+                timeLeftInMillis = millisUntilFinished
+                updateCountDownText()
+            }
+            override fun onFinish() {
+                isTimerRunning = false
+                timeLeftInMillis = 10000
+                updateCountDownText()
+                button.text = "Start"
+                textView.text = "Done!"
+            }
+        }.start()
+
+        isTimerRunning = true
+        button.text = "Stop"
+    }
+
+    private fun stopTimer() {
+        countDownTimer?.cancel()
+        isTimerRunning = false
+        button.text = "Start"
+    }
+
+    private fun updateCountDownText() {
+        val seconds = (timeLeftInMillis / 1000).toInt()
+        textView.text = "seconds remaining: $seconds"
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        countDownTimer?.cancel()
     }
 }
